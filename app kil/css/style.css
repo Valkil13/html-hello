@@ -217,6 +217,20 @@ a:hover {
     background-clip: text;
 }
 
+.logo-image {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.logo-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.5);
+}
+
 .logo-icon {
     font-size: 1.5rem;
     animation: rotate 2s linear infinite;
