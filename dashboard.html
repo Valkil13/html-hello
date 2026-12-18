@@ -6,11 +6,100 @@
     <meta name="description" content="Dashboard de KPIs y Operacional">
     <title>Dashboard Operacional</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* ========== COMPONENTES REUTILIZABLES ========== */
+        
+        /* Card Base */
+        .card-base {
+            @apply bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow;
+        }
+        
+        /* KPI Card */
+        .kpi-card {
+            @apply card-base p-4 sm:p-6 flex justify-between items-start;
+        }
+        
+        .kpi-header { @apply flex flex-col flex-1; }
+        .kpi-label { @apply text-gray-600 text-sm font-medium; }
+        .kpi-value { @apply text-2xl sm:text-3xl font-bold text-gray-900 mt-2; }
+        .kpi-change { @apply flex items-center gap-2 mt-4; }
+        .kpi-badge { @apply text-sm font-semibold; }
+        .kpi-badge.positive { @apply text-green-600; }
+        .kpi-badge.negative { @apply text-red-600; }
+        .kpi-subtext { @apply text-gray-500 text-xs; }
+        
+        /* Icon Wrapper */
+        .icon-wrapper {
+            @apply rounded-lg p-2 sm:p-3 flex-shrink-0;
+        }
+        .icon-wrapper.blue { @apply bg-blue-100; }
+        .icon-wrapper.purple { @apply bg-purple-100; }
+        .icon-wrapper.green { @apply bg-green-100; }
+        .icon-wrapper svg { @apply w-6 h-6; }
+        .icon-wrapper.blue svg { @apply text-blue-600; }
+        .icon-wrapper.purple svg { @apply text-purple-600; }
+        .icon-wrapper.green svg { @apply text-green-600; }
+        
+        /* Driver Card */
+        .driver-card {
+            @apply card-base p-4 sm:p-6;
+        }
+        .driver-header { @apply mb-4; }
+        .driver-title { @apply text-lg font-semibold text-gray-900; }
+        .driver-subtitle { @apply text-gray-600 text-sm mt-1; }
+        .driver-metric { @apply flex justify-between mb-2; }
+        .driver-value { @apply text-2xl font-bold text-gray-900; }
+        .driver-change { @apply font-semibold text-sm; }
+        .driver-change.positive { @apply text-green-600; }
+        .driver-change.negative { @apply text-red-600; }
+        
+        /* Progress Components */
+        .progress-wrapper { @apply mb-4; }
+        .progress-bar { @apply w-full bg-gray-200 rounded-full h-2; }
+        .progress-fill { @apply h-2 rounded-full transition-all duration-500; }
+        .progress-fill.blue { @apply bg-blue-600; }
+        .progress-fill.purple { @apply bg-purple-600; }
+        .progress-fill.orange { @apply bg-orange-600; }
+        
+        /* Details List */
+        .driver-details { @apply text-sm text-gray-600 space-y-1; }
+        .stat-row { @apply flex justify-between; }
+        .stat-label { @apply text-gray-600; }
+        .stat-value { @apply font-semibold text-gray-900; }
+        
+        /* Table Container */
+        .table-container { @apply card-base overflow-hidden; }
+        .table-header { @apply px-4 sm:px-6 py-4 border-b border-gray-200; }
+        .table-header h3 { @apply text-lg font-semibold text-gray-900; }
+        .table-wrapper { @apply overflow-x-auto; }
+        .responsive-table { @apply w-full text-sm; }
+        .responsive-table thead { @apply bg-gray-50 border-b border-gray-200; }
+        .responsive-table th { @apply px-4 sm:px-6 py-3 text-left font-semibold text-gray-700; }
+        .responsive-table td { @apply px-4 sm:px-6 py-3; }
+        .responsive-table tbody tr { @apply border-b border-gray-200 hover:bg-gray-50; }
+        
+        /* Status Badge */
+        .status-badge { @apply inline-block px-2 py-1 text-xs font-semibold rounded-full; }
+        .status-badge.completado { @apply bg-green-100 text-green-800; }
+        .status-badge.pendiente { @apply bg-blue-100 text-blue-800; }
+        .status-badge.proceso { @apply bg-yellow-100 text-yellow-800; }
+        .status-badge.error { @apply bg-red-100 text-red-800; }
+        .status-badge.info { @apply bg-blue-100 text-blue-800; }
+        
+        /* Grid Responsivo */
+        .grid-kpi { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6; }
+        .grid-driver { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6; }
+        .grid-table { @apply grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6; }
+        
+        /* Container Principal */
+        .container-main { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+        .section-title { @apply text-xl sm:text-2xl font-bold text-gray-900 mb-4; }
+    </style>
 </head>
 <body class="bg-gray-50">
-    <!-- Header -->
+    <!-- HEADER -->
     <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="container-main py-4">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Dashboard Operacional</h1>
@@ -23,209 +112,199 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <!-- BLOQUE 1: KPIs (Key Performance Indicators) -->
+    <!-- MAIN CONTENT -->
+    <main class="container-main py-6 sm:py-8">
+        
+        <!-- ========== BLOQUE 1: KPIs ========== -->
         <section class="mb-8">
-            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4">KPIs Principales</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <h2 class="section-title">KPIs Principales</h2>
+            <div class="grid-kpi">
+                
                 <!-- KPI 1: Ingresos Totales -->
-                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-gray-600 text-sm font-medium">Ingresos Totales</p>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">$245.8K</h3>
-                        </div>
-                        <div class="bg-blue-100 rounded-lg p-2 sm:p-3">
-                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Ingresos Totales</span>
+                        <span class="kpi-value">$245.8K</span>
+                        <div class="kpi-change">
+                            <span class="kpi-badge positive">↑ 12.5%</span>
+                            <span class="kpi-subtext">vs. mes anterior</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-green-600 text-sm font-semibold">↑ 12.5%</span>
-                        <span class="text-gray-500 text-xs">vs. mes anterior</span>
+                    <div class="icon-wrapper blue">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
                     </div>
                 </div>
 
                 <!-- KPI 2: Clientes Activos -->
-                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-gray-600 text-sm font-medium">Clientes Activos</p>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">1,248</h3>
-                        </div>
-                        <div class="bg-purple-100 rounded-lg p-2 sm:p-3">
-                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM4 20h16a2 2 0 002-2v-2a3 3 0 00-5.856-1.487M9 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Clientes Activos</span>
+                        <span class="kpi-value">1,248</span>
+                        <div class="kpi-change">
+                            <span class="kpi-badge positive">↑ 8.3%</span>
+                            <span class="kpi-subtext">vs. mes anterior</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-green-600 text-sm font-semibold">↑ 8.3%</span>
-                        <span class="text-gray-500 text-xs">vs. mes anterior</span>
+                    <div class="icon-wrapper purple">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM4 20h16a2 2 0 002-2v-2a3 3 0 00-5.856-1.487M9 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
                     </div>
                 </div>
 
                 <!-- KPI 3: Tasa de Conversión -->
-                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 hover:shadow-lg transition-shadow">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <p class="text-gray-600 text-sm font-medium">Tasa de Conversión</p>
-                            <h3 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-2">3.84%</h3>
-                        </div>
-                        <div class="bg-green-100 rounded-lg p-2 sm:p-3">
-                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                            </svg>
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Tasa de Conversión</span>
+                        <span class="kpi-value">3.84%</span>
+                        <div class="kpi-change">
+                            <span class="kpi-badge negative">↓ 2.1%</span>
+                            <span class="kpi-subtext">vs. mes anterior</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-red-600 text-sm font-semibold">↓ 2.1%</span>
-                        <span class="text-gray-500 text-xs">vs. mes anterior</span>
+                    <div class="icon-wrapper green">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- BLOQUE 2: Drivers (Factores Impulsores) -->
+        <!-- ========== BLOQUE 2: DRIVERS ========== -->
         <section class="mb-8">
-            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Drivers de Negocio</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <h2 class="section-title">Drivers de Negocio</h2>
+            <div class="grid-driver">
+                
                 <!-- Driver 1: Tráfico Web -->
-                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
-                    <div class="mb-4">
-                        <h3 class="text-lg font-semibold text-gray-900">Tráfico Web</h3>
-                        <p class="text-gray-600 text-sm mt-1">Visitantes únicos esta semana</p>
+                <div class="driver-card">
+                    <div class="driver-header">
+                        <h3 class="driver-title">Tráfico Web</h3>
+                        <p class="driver-subtitle">Visitantes únicos esta semana</p>
                     </div>
-                    <div class="mb-4">
-                        <div class="flex justify-between mb-2">
-                            <span class="text-2xl font-bold text-gray-900">28.5K</span>
-                            <span class="text-green-600 font-semibold text-sm">+15%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2">
-                            <div class="bg-blue-600 h-2 rounded-full" style="width: 72%"></div>
+                    <div class="driver-metric">
+                        <span class="driver-value">28.5K</span>
+                        <span class="driver-change positive">+15%</span>
+                    </div>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill blue" style="width: 72%"></div>
                         </div>
                     </div>
-                    <ul class="text-sm text-gray-600 space-y-1">
-                        <li class="flex justify-between">
-                            <span>Mobile:</span>
-                            <span class="font-semibold text-gray-900">18.2K</span>
+                    <ul class="driver-details">
+                        <li class="stat-row">
+                            <span class="stat-label">Mobile:</span>
+                            <span class="stat-value">18.2K</span>
                         </li>
-                        <li class="flex justify-between">
-                            <span>Desktop:</span>
-                            <span class="font-semibold text-gray-900">10.3K</span>
+                        <li class="stat-row">
+                            <span class="stat-label">Desktop:</span>
+                            <span class="stat-value">10.3K</span>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Driver 2: Retención de Clientes -->
-                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
-                    <div class="mb-4">
-                        <h3 class="text-lg font-semibold text-gray-900">Retención</h3>
-                        <p class="text-gray-600 text-sm mt-1">Clientes repetidos esta semana</p>
+                <div class="driver-card">
+                    <div class="driver-header">
+                        <h3 class="driver-title">Retención</h3>
+                        <p class="driver-subtitle">Clientes repetidos esta semana</p>
                     </div>
-                    <div class="mb-4">
-                        <div class="flex justify-between mb-2">
-                            <span class="text-2xl font-bold text-gray-900">92.3%</span>
-                            <span class="text-green-600 font-semibold text-sm">+5%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2">
-                            <div class="bg-purple-600 h-2 rounded-full" style="width: 92%"></div>
+                    <div class="driver-metric">
+                        <span class="driver-value">92.3%</span>
+                        <span class="driver-change positive">+5%</span>
+                    </div>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill purple" style="width: 92%"></div>
                         </div>
                     </div>
-                    <ul class="text-sm text-gray-600 space-y-1">
-                        <li class="flex justify-between">
-                            <span>Mes 1:</span>
-                            <span class="font-semibold text-gray-900">87.5%</span>
+                    <ul class="driver-details">
+                        <li class="stat-row">
+                            <span class="stat-label">Mes 1:</span>
+                            <span class="stat-value">87.5%</span>
                         </li>
-                        <li class="flex justify-between">
-                            <span>Mes 2+:</span>
-                            <span class="font-semibold text-gray-900">94.1%</span>
+                        <li class="stat-row">
+                            <span class="stat-label">Mes 2+:</span>
+                            <span class="stat-value">94.1%</span>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Driver 3: Costo de Adquisición -->
-                <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
-                    <div class="mb-4">
-                        <h3 class="text-lg font-semibold text-gray-900">CAC Promedio</h3>
-                        <p class="text-gray-600 text-sm mt-1">Costo de Adquisición de Cliente</p>
+                <div class="driver-card">
+                    <div class="driver-header">
+                        <h3 class="driver-title">CAC Promedio</h3>
+                        <p class="driver-subtitle">Costo de Adquisición de Cliente</p>
                     </div>
-                    <div class="mb-4">
-                        <div class="flex justify-between mb-2">
-                            <span class="text-2xl font-bold text-gray-900">$47.80</span>
-                            <span class="text-red-600 font-semibold text-sm">-8%</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-2">
-                            <div class="bg-orange-600 h-2 rounded-full" style="width: 65%"></div>
+                    <div class="driver-metric">
+                        <span class="driver-value">$47.80</span>
+                        <span class="driver-change negative">-8%</span>
+                    </div>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar">
+                            <div class="progress-fill orange" style="width: 65%"></div>
                         </div>
                     </div>
-                    <ul class="text-sm text-gray-600 space-y-1">
-                        <li class="flex justify-between">
-                            <span>Orgánico:</span>
-                            <span class="font-semibold text-gray-900">$12.50</span>
+                    <ul class="driver-details">
+                        <li class="stat-row">
+                            <span class="stat-label">Orgánico:</span>
+                            <span class="stat-value">$12.50</span>
                         </li>
-                        <li class="flex justify-between">
-                            <span>Pagado:</span>
-                            <span class="font-semibold text-gray-900">$68.90</span>
+                        <li class="stat-row">
+                            <span class="stat-label">Pagado:</span>
+                            <span class="stat-value">$68.90</span>
                         </li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- BLOQUE 3: Detalles Operacionales -->
+        <!-- ========== BLOQUE 3: DETALLES OPERACIONALES ========== -->
         <section>
-            <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-4">Detalles Operacionales</h2>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            <h2 class="section-title">Detalles Operacionales</h2>
+            <div class="grid-table">
+                
                 <!-- Tabla 1: Transacciones Recientes -->
-                <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                    <div class="px-4 sm:px-6 py-4 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Transacciones Recientes</h3>
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Transacciones Recientes</h3>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead class="bg-gray-50 border-b border-gray-200">
+                    <div class="table-wrapper">
+                        <table class="responsive-table">
+                            <thead>
                                 <tr>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">ID</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Cliente</th>
-                                    <th class="px-4 sm:px-6 py-3 text-right font-semibold text-gray-700">Monto</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Estado</th>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th class="text-right">Monto</th>
+                                    <th>Estado</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium">#TX-2024001</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700">Tech Solutions Inc</td>
-                                    <td class="px-4 sm:px-6 py-3 text-right text-gray-900 font-semibold">$5,200</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completado</span>
-                                    </td>
+                                <tr>
+                                    <td class="text-gray-900 font-medium">#TX-2024001</td>
+                                    <td class="text-gray-700">Tech Solutions Inc</td>
+                                    <td class="text-right text-gray-900 font-semibold">$5,200</td>
+                                    <td><span class="status-badge completado">Completado</span></td>
                                 </tr>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium">#TX-2024002</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700">Digital Marketing Co</td>
-                                    <td class="px-4 sm:px-6 py-3 text-right text-gray-900 font-semibold">$3,800</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Pendiente</span>
-                                    </td>
+                                <tr>
+                                    <td class="text-gray-900 font-medium">#TX-2024002</td>
+                                    <td class="text-gray-700">Digital Marketing Co</td>
+                                    <td class="text-right text-gray-900 font-semibold">$3,800</td>
+                                    <td><span class="status-badge pendiente">Pendiente</span></td>
                                 </tr>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium">#TX-2024003</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700">Cloud Services Ltd</td>
-                                    <td class="px-4 sm:px-6 py-3 text-right text-gray-900 font-semibold">$2,100</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completado</span>
-                                    </td>
+                                <tr>
+                                    <td class="text-gray-900 font-medium">#TX-2024003</td>
+                                    <td class="text-gray-700">Cloud Services Ltd</td>
+                                    <td class="text-right text-gray-900 font-semibold">$2,100</td>
+                                    <td><span class="status-badge completado">Completado</span></td>
                                 </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium">#TX-2024004</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700">Enterprise Systems</td>
-                                    <td class="px-4 sm:px-6 py-3 text-right text-gray-900 font-semibold">$7,500</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">En Proceso</span>
-                                    </td>
+                                <tr>
+                                    <td class="text-gray-900 font-medium">#TX-2024004</td>
+                                    <td class="text-gray-700">Enterprise Systems</td>
+                                    <td class="text-right text-gray-900 font-semibold">$7,500</td>
+                                    <td><span class="status-badge proceso">En Proceso</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -233,124 +312,100 @@
                 </div>
 
                 <!-- Tabla 2: Proyectos en Curso -->
-                <div class="bg-white rounded-lg shadow-md overflow-hidden">
-                    <div class="px-4 sm:px-6 py-4 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Proyectos en Curso</h3>
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Proyectos en Curso</h3>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead class="bg-gray-50 border-b border-gray-200">
+                    <div class="table-wrapper">
+                        <table class="responsive-table">
+                            <thead>
                                 <tr>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Proyecto</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Progreso</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Estado</th>
+                                    <th>Proyecto</th>
+                                    <th>Progreso</th>
+                                    <th>Estado</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium text-xs sm:text-sm">Platform Rediseño</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                                <tr>
+                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">Platform Rediseño</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill blue" style="width: 85%"></div>
                                         </div>
                                     </td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">85%</span>
-                                    </td>
+                                    <td><span class="status-badge pendiente">85%</span></td>
                                 </tr>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium text-xs sm:text-sm">API Integration</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-green-600 h-2 rounded-full" style="width: 100%"></div>
+                                <tr>
+                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">API Integration</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill blue" style="width: 100%"></div>
                                         </div>
                                     </td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">100%</span>
-                                    </td>
+                                    <td><span class="status-badge completado">100%</span></td>
                                 </tr>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium text-xs sm:text-sm">QA Testing</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-orange-600 h-2 rounded-full" style="width: 60%"></div>
+                                <tr>
+                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">QA Testing</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill orange" style="width: 60%"></div>
                                         </div>
                                     </td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-orange-100 text-orange-800">60%</span>
-                                    </td>
+                                    <td><span class="status-badge proceso">60%</span></td>
                                 </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3 text-gray-900 font-medium text-xs sm:text-sm">Deployment</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-red-600 h-2 rounded-full" style="width: 20%"></div>
+                                <tr>
+                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">Deployment</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill orange" style="width: 20%"></div>
                                         </div>
                                     </td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">20%</span>
-                                    </td>
+                                    <td><span class="status-badge error">20%</span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Tabla 3: Equipo y Alertas -->
-                <div class="bg-white rounded-lg shadow-md overflow-hidden lg:col-span-2">
-                    <div class="px-4 sm:px-6 py-4 border-b border-gray-200">
-                        <h3 class="text-lg font-semibold text-gray-900">Alertas y Notificaciones</h3>
+                <!-- Tabla 3: Alertas y Notificaciones (Full Width) -->
+                <div class="table-container lg:col-span-2">
+                    <div class="table-header">
+                        <h3>Alertas y Notificaciones</h3>
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm">
-                            <thead class="bg-gray-50 border-b border-gray-200">
+                    <div class="table-wrapper">
+                        <table class="responsive-table">
+                            <thead>
                                 <tr>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Tipo</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Mensaje</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700 hidden sm:table-cell">Hora</th>
-                                    <th class="px-4 sm:px-6 py-3 text-left font-semibold text-gray-700">Acción</th>
+                                    <th>Tipo</th>
+                                    <th>Mensaje</th>
+                                    <th class="hidden sm:table-cell">Hora</th>
+                                    <th>Acción</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Error</span>
-                                    </td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700 text-xs sm:text-sm">Base de datos fuera de línea</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-600 hidden sm:table-cell text-xs">Hace 5 min</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button>
-                                    </td>
+                                <tr>
+                                    <td><span class="status-badge error">Error</span></td>
+                                    <td class="text-gray-700 text-xs sm:text-sm">Base de datos fuera de línea</td>
+                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 5 min</td>
+                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
                                 </tr>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Advertencia</span>
-                                    </td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700 text-xs sm:text-sm">Uso de CPU al 85%</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-600 hidden sm:table-cell text-xs">Hace 15 min</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button>
-                                    </td>
+                                <tr>
+                                    <td><span class="status-badge proceso">Advertencia</span></td>
+                                    <td class="text-gray-700 text-xs sm:text-sm">Uso de CPU al 85%</td>
+                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 15 min</td>
+                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
                                 </tr>
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Info</span>
-                                    </td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700 text-xs sm:text-sm">Backup completado exitosamente</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-600 hidden sm:table-cell text-xs">Hace 1 hora</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button>
-                                    </td>
+                                <tr>
+                                    <td><span class="status-badge completado">Info</span></td>
+                                    <td class="text-gray-700 text-xs sm:text-sm">Backup completado exitosamente</td>
+                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 1 hora</td>
+                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
                                 </tr>
-                                <tr class="hover:bg-gray-50">
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Actualización</span>
-                                    </td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-700 text-xs sm:text-sm">Versión 2.5.1 disponible</td>
-                                    <td class="px-4 sm:px-6 py-3 text-gray-600 hidden sm:table-cell text-xs">Hace 2 horas</td>
-                                    <td class="px-4 sm:px-6 py-3">
-                                        <button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button>
-                                    </td>
+                                <tr>
+                                    <td><span class="status-badge info">Actualización</span></td>
+                                    <td class="text-gray-700 text-xs sm:text-sm">Versión 2.5.1 disponible</td>
+                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 2 horas</td>
+                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -360,15 +415,14 @@
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="bg-white border-t border-gray-200 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-600 text-xs sm:text-sm">
+        <div class="container-main py-6 text-center text-gray-600 text-xs sm:text-sm">
             <p>&copy; 2026 Dashboard Operacional. Todos los derechos reservados.</p>
         </div>
     </footer>
 
     <script>
-        // Actualizar timestamp
         function updateTimestamp() {
             const now = new Date();
             const options = { 
