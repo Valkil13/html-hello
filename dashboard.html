@@ -1,442 +1,142 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dashboard de KPIs y Operacional">
-    <title>Dashboard Operacional</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        /* ========== COMPONENTES REUTILIZABLES ========== */
-        
-        /* Card Base */
-        .card-base {
-            @apply bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow;
-        }
-        
-        /* KPI Card */
-        .kpi-card {
-            @apply card-base p-4 sm:p-6 flex justify-between items-start;
-        }
-        
-        .kpi-header { @apply flex flex-col flex-1; }
-        .kpi-label { @apply text-gray-600 text-sm font-medium; }
-        .kpi-value { @apply text-2xl sm:text-3xl font-bold text-gray-900 mt-2; }
-        .kpi-change { @apply flex items-center gap-2 mt-4; }
-        .kpi-badge { @apply text-sm font-semibold; }
-        .kpi-badge.positive { @apply text-green-600; }
-        .kpi-badge.negative { @apply text-red-600; }
-        .kpi-subtext { @apply text-gray-500 text-xs; }
-        
-        /* Icon Wrapper */
-        .icon-wrapper {
-            @apply rounded-lg p-2 sm:p-3 flex-shrink-0;
-        }
-        .icon-wrapper.blue { @apply bg-blue-100; }
-        .icon-wrapper.purple { @apply bg-purple-100; }
-        .icon-wrapper.green { @apply bg-green-100; }
-        .icon-wrapper svg { @apply w-6 h-6; }
-        .icon-wrapper.blue svg { @apply text-blue-600; }
-        .icon-wrapper.purple svg { @apply text-purple-600; }
-        .icon-wrapper.green svg { @apply text-green-600; }
-        
-        /* Driver Card */
-        .driver-card {
-            @apply card-base p-4 sm:p-6;
-        }
-        .driver-header { @apply mb-4; }
-        .driver-title { @apply text-lg font-semibold text-gray-900; }
-        .driver-subtitle { @apply text-gray-600 text-sm mt-1; }
-        .driver-metric { @apply flex justify-between mb-2; }
-        .driver-value { @apply text-2xl font-bold text-gray-900; }
-        .driver-change { @apply font-semibold text-sm; }
-        .driver-change.positive { @apply text-green-600; }
-        .driver-change.negative { @apply text-red-600; }
-        
-        /* Progress Components */
-        .progress-wrapper { @apply mb-4; }
-        .progress-bar { @apply w-full bg-gray-200 rounded-full h-2; }
-        .progress-fill { @apply h-2 rounded-full transition-all duration-500; }
-        .progress-fill.blue { @apply bg-blue-600; }
-        .progress-fill.purple { @apply bg-purple-600; }
-        .progress-fill.orange { @apply bg-orange-600; }
-        
-        /* Details List */
-        .driver-details { @apply text-sm text-gray-600 space-y-1; }
-        .stat-row { @apply flex justify-between; }
-        .stat-label { @apply text-gray-600; }
-        .stat-value { @apply font-semibold text-gray-900; }
-        
-        /* Table Container */
-        .table-container { @apply card-base overflow-hidden; }
-        .table-header { @apply px-4 sm:px-6 py-4 border-b border-gray-200; }
-        .table-header h3 { @apply text-lg font-semibold text-gray-900; }
-        .table-wrapper { @apply overflow-x-auto; }
-        .responsive-table { @apply w-full text-sm; }
-        .responsive-table thead { @apply bg-gray-50 border-b border-gray-200; }
-        .responsive-table th { @apply px-4 sm:px-6 py-3 text-left font-semibold text-gray-700; }
-        .responsive-table td { @apply px-4 sm:px-6 py-3; }
-        .responsive-table tbody tr { @apply border-b border-gray-200 hover:bg-gray-50; }
-        
-        /* Status Badge */
-        .status-badge { @apply inline-block px-2 py-1 text-xs font-semibold rounded-full; }
-        .status-badge.completado { @apply bg-green-100 text-green-800; }
-        .status-badge.pendiente { @apply bg-blue-100 text-blue-800; }
-        .status-badge.proceso { @apply bg-yellow-100 text-yellow-800; }
-        .status-badge.error { @apply bg-red-100 text-red-800; }
-        .status-badge.info { @apply bg-blue-100 text-blue-800; }
-        
-        /* Grid Responsivo */
-        .grid-kpi { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6; }
-        .grid-driver { @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6; }
-        .grid-table { @apply grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6; }
-        
-        /* Container Principal */
-        .container-main { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
-        .section-title { @apply text-xl sm:text-2xl font-bold text-gray-900 mb-4; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Tostadora Verde | Tailwind CSS v4</title>
+  <!-- Tailwind CSS v4 (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-50">
-    <!-- HEADER -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="container-main py-4">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Dashboard Operacional</h1>
-                    <p class="text-gray-600 text-sm mt-1">Seguimiento de KPIs y Métricas en Tiempo Real</p>
-                </div>
-                <div class="text-xs sm:text-sm text-gray-500">
-                    Última actualización: <span id="timestamp" class="font-semibold"></span>
-                </div>
-            </div>
+<body class="bg-stone-100 text-stone-900 antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Cabecera en móvil / Sidebar en escritorio -->
+    <header class="bg-stone-900 text-stone-100 lg:w-64 lg:shrink-0">
+      <div class="flex items-center justify-between px-4 py-4 lg:flex-col lg:items-start lg:gap-6 lg:p-6">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Tostadora Verde</p>
+          <h1 class="text-lg font-bold tracking-tight">Panel de Lotes</h1>
         </div>
+        <nav aria-label="Navegación principal" class="flex gap-2 sm:gap-4 lg:flex-col lg:w-full lg:gap-1">
+          <a href="#kpis" class="px-3 py-2 rounded-lg text-sm font-medium bg-stone-800 text-white">KPIs</a>
+          <a href="#drivers" class="px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white">Drivers</a>
+          <a href="#operaciones" class="px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white">Lotes</a>
+        </nav>
+      </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="container-main py-6 sm:py-8">
-        
-        <!-- ========== BLOQUE 1: KPIs ========== -->
-        <section class="mb-8">
-            <h2 class="section-title">KPIs Principales</h2>
-            <div class="grid-kpi">
-                
-                <!-- KPI 1: Ingresos Totales -->
-                <div class="kpi-card">
-                    <div class="kpi-header">
-                        <span class="kpi-label">Ingresos Totales</span>
-                        <span class="kpi-value">$245.8K</span>
-                        <div class="kpi-change">
-                            <span class="kpi-badge positive">↑ 12.5%</span>
-                            <span class="kpi-subtext">vs. mes anterior</span>
-                        </div>
-                    </div>
-                    <div class="icon-wrapper blue">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- KPI 2: Clientes Activos -->
-                <div class="kpi-card">
-                    <div class="kpi-header">
-                        <span class="kpi-label">Clientes Activos</span>
-                        <span class="kpi-value">1,248</span>
-                        <div class="kpi-change">
-                            <span class="kpi-badge positive">↑ 8.3%</span>
-                            <span class="kpi-subtext">vs. mes anterior</span>
-                        </div>
-                    </div>
-                    <div class="icon-wrapper purple">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM4 20h16a2 2 0 002-2v-2a3 3 0 00-5.856-1.487M9 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- KPI 3: Tasa de Conversión -->
-                <div class="kpi-card">
-                    <div class="kpi-header">
-                        <span class="kpi-label">Tasa de Conversión</span>
-                        <span class="kpi-value">3.84%</span>
-                        <div class="kpi-change">
-                            <span class="kpi-badge negative">↓ 2.1%</span>
-                            <span class="kpi-subtext">vs. mes anterior</span>
-                        </div>
-                    </div>
-                    <div class="icon-wrapper green">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== BLOQUE 2: DRIVERS ========== -->
-        <section class="mb-8">
-            <h2 class="section-title">Drivers de Negocio</h2>
-            <div class="grid-driver">
-                
-                <!-- Driver 1: Tráfico Web -->
-                <div class="driver-card">
-                    <div class="driver-header">
-                        <h3 class="driver-title">Tráfico Web</h3>
-                        <p class="driver-subtitle">Visitantes únicos esta semana</p>
-                    </div>
-                    <div class="driver-metric">
-                        <span class="driver-value">28.5K</span>
-                        <span class="driver-change positive">+15%</span>
-                    </div>
-                    <div class="progress-wrapper">
-                        <div class="progress-bar">
-                            <div class="progress-fill blue" style="width: 72%"></div>
-                        </div>
-                    </div>
-                    <ul class="driver-details">
-                        <li class="stat-row">
-                            <span class="stat-label">Mobile:</span>
-                            <span class="stat-value">18.2K</span>
-                        </li>
-                        <li class="stat-row">
-                            <span class="stat-label">Desktop:</span>
-                            <span class="stat-value">10.3K</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Driver 2: Retención de Clientes -->
-                <div class="driver-card">
-                    <div class="driver-header">
-                        <h3 class="driver-title">Retención</h3>
-                        <p class="driver-subtitle">Clientes repetidos esta semana</p>
-                    </div>
-                    <div class="driver-metric">
-                        <span class="driver-value">92.3%</span>
-                        <span class="driver-change positive">+5%</span>
-                    </div>
-                    <div class="progress-wrapper">
-                        <div class="progress-bar">
-                            <div class="progress-fill purple" style="width: 92%"></div>
-                        </div>
-                    </div>
-                    <ul class="driver-details">
-                        <li class="stat-row">
-                            <span class="stat-label">Mes 1:</span>
-                            <span class="stat-value">87.5%</span>
-                        </li>
-                        <li class="stat-row">
-                            <span class="stat-label">Mes 2+:</span>
-                            <span class="stat-value">94.1%</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Driver 3: Costo de Adquisición -->
-                <div class="driver-card">
-                    <div class="driver-header">
-                        <h3 class="driver-title">CAC Promedio</h3>
-                        <p class="driver-subtitle">Costo de Adquisición de Cliente</p>
-                    </div>
-                    <div class="driver-metric">
-                        <span class="driver-value">$47.80</span>
-                        <span class="driver-change negative">-8%</span>
-                    </div>
-                    <div class="progress-wrapper">
-                        <div class="progress-bar">
-                            <div class="progress-fill orange" style="width: 65%"></div>
-                        </div>
-                    </div>
-                    <ul class="driver-details">
-                        <li class="stat-row">
-                            <span class="stat-label">Orgánico:</span>
-                            <span class="stat-value">$12.50</span>
-                        </li>
-                        <li class="stat-row">
-                            <span class="stat-label">Pagado:</span>
-                            <span class="stat-value">$68.90</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== BLOQUE 3: DETALLES OPERACIONALES ========== -->
-        <section>
-            <h2 class="section-title">Detalles Operacionales</h2>
-            <div class="grid-table">
-                
-                <!-- Tabla 1: Transacciones Recientes -->
-                <div class="table-container">
-                    <div class="table-header">
-                        <h3>Transacciones Recientes</h3>
-                    </div>
-                    <div class="table-wrapper">
-                        <table class="responsive-table">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Cliente</th>
-                                    <th class="text-right">Monto</th>
-                                    <th>Estado</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-gray-900 font-medium">#TX-2024001</td>
-                                    <td class="text-gray-700">Tech Solutions Inc</td>
-                                    <td class="text-right text-gray-900 font-semibold">$5,200</td>
-                                    <td><span class="status-badge completado">Completado</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-gray-900 font-medium">#TX-2024002</td>
-                                    <td class="text-gray-700">Digital Marketing Co</td>
-                                    <td class="text-right text-gray-900 font-semibold">$3,800</td>
-                                    <td><span class="status-badge pendiente">Pendiente</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-gray-900 font-medium">#TX-2024003</td>
-                                    <td class="text-gray-700">Cloud Services Ltd</td>
-                                    <td class="text-right text-gray-900 font-semibold">$2,100</td>
-                                    <td><span class="status-badge completado">Completado</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-gray-900 font-medium">#TX-2024004</td>
-                                    <td class="text-gray-700">Enterprise Systems</td>
-                                    <td class="text-right text-gray-900 font-semibold">$7,500</td>
-                                    <td><span class="status-badge proceso">En Proceso</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Tabla 2: Proyectos en Curso -->
-                <div class="table-container">
-                    <div class="table-header">
-                        <h3>Proyectos en Curso</h3>
-                    </div>
-                    <div class="table-wrapper">
-                        <table class="responsive-table">
-                            <thead>
-                                <tr>
-                                    <th>Proyecto</th>
-                                    <th>Progreso</th>
-                                    <th>Estado</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">Platform Rediseño</td>
-                                    <td>
-                                        <div class="progress-bar">
-                                            <div class="progress-fill blue" style="width: 85%"></div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status-badge pendiente">85%</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">API Integration</td>
-                                    <td>
-                                        <div class="progress-bar">
-                                            <div class="progress-fill blue" style="width: 100%"></div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status-badge completado">100%</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">QA Testing</td>
-                                    <td>
-                                        <div class="progress-bar">
-                                            <div class="progress-fill orange" style="width: 60%"></div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status-badge proceso">60%</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="text-gray-900 font-medium text-xs sm:text-sm">Deployment</td>
-                                    <td>
-                                        <div class="progress-bar">
-                                            <div class="progress-fill orange" style="width: 20%"></div>
-                                        </div>
-                                    </td>
-                                    <td><span class="status-badge error">20%</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Tabla 3: Alertas y Notificaciones (Full Width) -->
-                <div class="table-container lg:col-span-2">
-                    <div class="table-header">
-                        <h3>Alertas y Notificaciones</h3>
-                    </div>
-                    <div class="table-wrapper">
-                        <table class="responsive-table">
-                            <thead>
-                                <tr>
-                                    <th>Tipo</th>
-                                    <th>Mensaje</th>
-                                    <th class="hidden sm:table-cell">Hora</th>
-                                    <th>Acción</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><span class="status-badge error">Error</span></td>
-                                    <td class="text-gray-700 text-xs sm:text-sm">Base de datos fuera de línea</td>
-                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 5 min</td>
-                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="status-badge proceso">Advertencia</span></td>
-                                    <td class="text-gray-700 text-xs sm:text-sm">Uso de CPU al 85%</td>
-                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 15 min</td>
-                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="status-badge completado">Info</span></td>
-                                    <td class="text-gray-700 text-xs sm:text-sm">Backup completado exitosamente</td>
-                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 1 hora</td>
-                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
-                                </tr>
-                                <tr>
-                                    <td><span class="status-badge info">Actualización</span></td>
-                                    <td class="text-gray-700 text-xs sm:text-sm">Versión 2.5.1 disponible</td>
-                                    <td class="text-gray-600 hidden sm:table-cell text-xs">Hace 2 horas</td>
-                                    <td><button class="text-blue-600 hover:text-blue-800 font-semibold text-xs">Ver</button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="bg-white border-t border-gray-200 mt-12">
-        <div class="container-main py-6 text-center text-gray-600 text-xs sm:text-sm">
-            <p>&copy; 2026 Dashboard Operacional. Todos los derechos reservados.</p>
+    <!-- Contenido principal -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 lg:space-y-8 max-w-7xl w-full mx-auto">
+      <!-- Encabezado de vista -->
+      <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-stone-900">Resumen Operativo</h2>
+          <p class="text-sm text-stone-600">Métricas de tueste, factores de rendimiento y control de pedidos mayoristas.</p>
         </div>
-    </footer>
+        <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">
+          Semana 51
+        </span>
+      </section>
 
-    <script>
-        function updateTimestamp() {
-            const now = new Date();
-            const options = { 
-                year: 'numeric', 
-                month: 'short', 
-                day: 'numeric', 
-                hour: '2-digit', 
-                minute: '2-digit',
-                hour12: true 
-            };
-            document.getElementById('timestamp').textContent = now.toLocaleDateString('es-ES', options);
-        }
-        updateTimestamp();
-        setInterval(updateTimestamp, 60000);
-    </script>
+      <!-- Bloque 1: KPIs -->
+      <section id="kpis" aria-labelledby="kpis-title" class="space-y-3">
+        <h3 id="kpis-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Indicadores Clave</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+            <p class="text-xs font-medium text-stone-500 uppercase">Kilos Tostados</p>
+            <p class="mt-2 text-3xl font-bold text-stone-900">640 kg</p>
+            <p class="mt-2 text-xs font-medium text-emerald-700">+8,4% vs. semana previa</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+            <p class="text-xs font-medium text-stone-500 uppercase">Pedidos Despachados</p>
+            <p class="mt-2 text-3xl font-bold text-stone-900">214</p>
+            <p class="mt-2 text-xs font-medium text-emerald-700">97% entregados a tiempo</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs sm:col-span-2 lg:col-span-1">
+            <p class="text-xs font-medium text-stone-500 uppercase">Puntaje de Cata</p>
+            <p class="mt-2 text-3xl font-bold text-stone-900">86,5</p>
+            <p class="mt-2 text-xs font-medium text-amber-700">Calidad especialidad estable</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloque 2: Drivers -->
+      <section id="drivers" aria-labelledby="drivers-title" class="space-y-3">
+        <h3 id="drivers-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Drivers de Rendimiento</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-stone-900">Curva Térmica</h4>
+              <span class="text-sm font-bold text-amber-800">91%</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2.5">
+              <div class="bg-amber-700 h-2.5 rounded-full w-11/12"></div>
+            </div>
+            <p class="text-xs text-stone-600">Precisión en el desarrollo de primer crack.</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-stone-900">Empaque al Vacío</h4>
+              <span class="text-sm font-bold text-amber-800">79%</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2.5">
+              <div class="bg-amber-700 h-2.5 rounded-full w-4/5"></div>
+            </div>
+            <p class="text-xs text-stone-600">Sellado inmediato en bolsas de 250 g y 1 kg.</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-stone-900">Reposición Local</h4>
+              <span class="text-sm font-bold text-amber-800">85%</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2.5">
+              <div class="bg-amber-700 h-2.5 rounded-full w-5/6"></div>
+            </div>
+            <p class="text-xs text-stone-600">Cobertura en cafeterías aliadas de la ciudad.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloque 3: Detalles operacionales -->
+      <section id="operaciones" aria-labelledby="ops-title" class="space-y-3">
+        <h3 id="ops-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Detalles Operacionales</h3>
+        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead class="bg-stone-50 text-stone-600 uppercase text-xs">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-semibold">Origen</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Tostador</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Merma</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr>
+                <td class="px-4 py-3 font-medium text-stone-900">Huila Lavado</td>
+                <td class="px-4 py-3 text-stone-600">Camila Ruiz</td>
+                <td class="px-4 py-3 text-stone-700">14,2%</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Listo</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-medium text-stone-900">Antigua Honey</td>
+                <td class="px-4 py-3 text-stone-600">Diego Morales</td>
+                <td class="px-4 py-3 text-stone-700">15,0%</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800">Enfriando</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-medium text-stone-900">Tarrazú Natural</td>
+                <td class="px-4 py-3 text-stone-600">Valeria Soto</td>
+                <td class="px-4 py-3 text-stone-700">16,1%</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Cata</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

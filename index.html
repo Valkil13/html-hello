@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Tostadora Verde | Tailwind CSS v4</title>
+  <!-- Tailwind CSS v4 (browser build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-stone-100 text-stone-900 antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Cabecera en móvil / Sidebar en escritorio -->
+    <header class="bg-stone-900 text-stone-100 lg:w-64 lg:shrink-0">
+      <div class="flex items-center justify-between px-4 py-4 lg:flex-col lg:items-start lg:gap-6 lg:p-6">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Tostadora Verde</p>
+          <h1 class="text-lg font-bold tracking-tight">Panel de Lotes</h1>
+        </div>
+        <nav aria-label="Navegación principal" class="flex gap-2 sm:gap-4 lg:flex-col lg:w-full lg:gap-1">
+          <a href="#kpis" class="px-3 py-2 rounded-lg text-sm font-medium bg-stone-800 text-white">KPIs</a>
+          <a href="#drivers" class="px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white">Drivers</a>
+          <a href="#operaciones" class="px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white">Lotes</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 lg:space-y-8 max-w-7xl w-full mx-auto">
+      <!-- Encabezado de vista -->
+      <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-stone-900">Resumen Operativo</h2>
+          <p class="text-sm text-stone-600">Métricas de tueste, factores de rendimiento y control de pedidos mayoristas.</p>
+        </div>
+        <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">
+          Semana 51
+        </span>
+      </section>
+
+      <!-- Bloque 1: KPIs -->
+      <section id="kpis" aria-labelledby="kpis-title" class="space-y-3">
+        <h3 id="kpis-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Indicadores Clave</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+            <p class="text-xs font-medium text-stone-500 uppercase">Kilos Tostados</p>
+            <p class="mt-2 text-3xl font-bold text-stone-900">640 kg</p>
+            <p class="mt-2 text-xs font-medium text-emerald-700">+8,4% vs. semana previa</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
+            <p class="text-xs font-medium text-stone-500 uppercase">Pedidos Despachados</p>
+            <p class="mt-2 text-3xl font-bold text-stone-900">214</p>
+            <p class="mt-2 text-xs font-medium text-emerald-700">97% entregados a tiempo</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs sm:col-span-2 lg:col-span-1">
+            <p class="text-xs font-medium text-stone-500 uppercase">Puntaje de Cata</p>
+            <p class="mt-2 text-3xl font-bold text-stone-900">86,5</p>
+            <p class="mt-2 text-xs font-medium text-amber-700">Calidad especialidad estable</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloque 2: Drivers -->
+      <section id="drivers" aria-labelledby="drivers-title" class="space-y-3">
+        <h3 id="drivers-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Drivers de Rendimiento</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-stone-900">Curva Térmica</h4>
+              <span class="text-sm font-bold text-amber-800">91%</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2.5">
+              <div class="bg-amber-700 h-2.5 rounded-full w-11/12"></div>
+            </div>
+            <p class="text-xs text-stone-600">Precisión en el desarrollo de primer crack.</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-stone-900">Empaque al Vacío</h4>
+              <span class="text-sm font-bold text-amber-800">79%</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2.5">
+              <div class="bg-amber-700 h-2.5 rounded-full w-4/5"></div>
+            </div>
+            <p class="text-xs text-stone-600">Sellado inmediato en bolsas de 250 g y 1 kg.</p>
+          </article>
+
+          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-semibold text-stone-900">Reposición Local</h4>
+              <span class="text-sm font-bold text-amber-800">85%</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2.5">
+              <div class="bg-amber-700 h-2.5 rounded-full w-5/6"></div>
+            </div>
+            <p class="text-xs text-stone-600">Cobertura en cafeterías aliadas de la ciudad.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloque 3: Detalles operacionales -->
+      <section id="operaciones" aria-labelledby="ops-title" class="space-y-3">
+        <h3 id="ops-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Detalles Operacionales</h3>
+        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
+            <thead class="bg-stone-50 text-stone-600 uppercase text-xs">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-semibold">Origen</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Tostador</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Merma</th>
+                <th scope="col" class="px-4 py-3 font-semibold">Estado</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+              <tr>
+                <td class="px-4 py-3 font-medium text-stone-900">Huila Lavado</td>
+                <td class="px-4 py-3 text-stone-600">Camila Ruiz</td>
+                <td class="px-4 py-3 text-stone-700">14,2%</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Listo</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-medium text-stone-900">Antigua Honey</td>
+                <td class="px-4 py-3 text-stone-600">Diego Morales</td>
+                <td class="px-4 py-3 text-stone-700">15,0%</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800">Enfriando</span></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-medium text-stone-900">Tarrazú Natural</td>
+                <td class="px-4 py-3 text-stone-600">Valeria Soto</td>
+                <td class="px-4 py-3 text-stone-700">16,1%</td>
+                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Cata</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
