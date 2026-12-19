@@ -3,140 +3,242 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Tostadora Verde | Tailwind CSS v4</title>
-  <!-- Tailwind CSS v4 (browser build) -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Dashboard de Comisiones · Influencer</title>
+  <!-- Tailwind CSS v4 (build local o CLI; no usar cdn.tailwindcss.com de v3) -->
+  <link rel="stylesheet" href="./dist/output.css">
 </head>
-<body class="bg-stone-100 text-stone-900 antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased">
+
   <div class="min-h-screen flex flex-col lg:flex-row">
-    <!-- Cabecera en móvil / Sidebar en escritorio -->
-    <header class="bg-stone-900 text-stone-100 lg:w-64 lg:shrink-0">
-      <div class="flex items-center justify-between px-4 py-4 lg:flex-col lg:items-start lg:gap-6 lg:p-6">
+    <!-- Sidebar / Cabecera -->
+    <header class="bg-slate-900 text-white lg:w-64 shrink-0">
+      <nav aria-label="Navegación principal" class="p-4 sm:p-6 flex flex-wrap lg:flex-col items-center lg:items-stretch justify-between gap-4">
         <div>
-          <p class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Tostadora Verde</p>
-          <h1 class="text-lg font-bold tracking-tight">Panel de Lotes</h1>
+          <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Creator Suite</p>
+          <h1 class="text-lg sm:text-xl font-bold mt-1">Reporte Multicanal</h1>
         </div>
-        <nav aria-label="Navegación principal" class="flex gap-2 sm:gap-4 lg:flex-col lg:w-full lg:gap-1">
-          <a href="#kpis" class="px-3 py-2 rounded-lg text-sm font-medium bg-stone-800 text-white">KPIs</a>
-          <a href="#drivers" class="px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white">Drivers</a>
-          <a href="#operaciones" class="px-3 py-2 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white">Lotes</a>
-        </nav>
-      </div>
+        <ul class="flex lg:flex-col gap-3 sm:gap-4 text-sm text-slate-300">
+          <li><a href="#kpis" class="hover:text-white transition">KPIs</a></li>
+          <li><a href="#drivers" class="hover:text-white transition">Drivers</a></li>
+          <li><a href="#operaciones" class="hover:text-white transition">Tablas y alertas</a></li>
+        </ul>
+      </nav>
     </header>
 
     <!-- Contenido principal -->
-    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 lg:space-y-8 max-w-7xl w-full mx-auto">
-      <!-- Encabezado de vista -->
-      <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-8 max-w-7xl w-full mx-auto">
+
+      <!-- Barra superior de contexto -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-stone-900">Resumen Operativo</h2>
-          <p class="text-sm text-stone-600">Métricas de tueste, factores de rendimiento y control de pedidos mayoristas.</p>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Rendimiento de afiliación (15% comisión)</h2>
+          <p class="text-sm text-slate-600">Consolidado de Instagram, TikTok y YouTube · Productos A (50 €), B (120 €), C (80 €)</p>
         </div>
-        <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">
-          Semana 51
-        </span>
-      </section>
-
-      <!-- Bloque 1: KPIs -->
-      <section id="kpis" aria-labelledby="kpis-title" class="space-y-3">
-        <h3 id="kpis-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Indicadores Clave</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
-            <p class="text-xs font-medium text-stone-500 uppercase">Kilos Tostados</p>
-            <p class="mt-2 text-3xl font-bold text-stone-900">640 kg</p>
-            <p class="mt-2 text-xs font-medium text-emerald-700">+8,4% vs. semana previa</p>
-          </article>
-
-          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs">
-            <p class="text-xs font-medium text-stone-500 uppercase">Pedidos Despachados</p>
-            <p class="mt-2 text-3xl font-bold text-stone-900">214</p>
-            <p class="mt-2 text-xs font-medium text-emerald-700">97% entregados a tiempo</p>
-          </article>
-
-          <article class="bg-white rounded-xl border border-stone-200 p-5 shadow-xs sm:col-span-2 lg:col-span-1">
-            <p class="text-xs font-medium text-stone-500 uppercase">Puntaje de Cata</p>
-            <p class="mt-2 text-3xl font-bold text-stone-900">86,5</p>
-            <p class="mt-2 text-xs font-medium text-amber-700">Calidad especialidad estable</p>
-          </article>
+        <div class="flex flex-wrap gap-2 text-xs font-medium">
+          <span class="px-3 py-1.5 rounded-full bg-slate-900 text-white">Últimos 30 días</span>
+          <span class="px-3 py-1.5 rounded-full bg-amber-100 text-amber-900">3 canales activos</span>
         </div>
       </section>
 
-      <!-- Bloque 2: Drivers -->
-      <section id="drivers" aria-labelledby="drivers-title" class="space-y-3">
-        <h3 id="drivers-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Drivers de Rendimiento</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-semibold text-stone-900">Curva Térmica</h4>
-              <span class="text-sm font-bold text-amber-800">91%</span>
-            </div>
-            <div class="w-full bg-stone-200 rounded-full h-2.5">
-              <div class="bg-amber-700 h-2.5 rounded-full w-11/12"></div>
-            </div>
-            <p class="text-xs text-stone-600">Precisión en el desarrollo de primer crack.</p>
+      <!-- 1. BLOQUE SUPERIOR: KPIs -->
+      <section id="kpis" aria-labelledby="kpis-title" class="space-y-4">
+        <h3 id="kpis-title" class="text-sm font-bold uppercase tracking-wider text-slate-500">1. Indicadores principales (KPI)</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2">
+            <p class="text-xs font-semibold uppercase text-slate-500">Comisiones generadas</p>
+            <p class="text-2xl sm:text-3xl font-bold text-slate-900">1.170,00 €</p>
+            <p class="text-xs text-emerald-700 font-medium">+18,4% vs. mes anterior · 100 ventas</p>
           </article>
 
-          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-semibold text-stone-900">Empaque al Vacío</h4>
-              <span class="text-sm font-bold text-amber-800">79%</span>
-            </div>
-            <div class="w-full bg-stone-200 rounded-full h-2.5">
-              <div class="bg-amber-700 h-2.5 rounded-full w-4/5"></div>
-            </div>
-            <p class="text-xs text-stone-600">Sellado inmediato en bolsas de 250 g y 1 kg.</p>
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2">
+            <p class="text-xs font-semibold uppercase text-slate-500">Tasa de conversión (ventas / alcance)</p>
+            <p class="text-2xl sm:text-3xl font-bold text-slate-900">3,40%</p>
+            <p class="text-xs text-slate-600">100 conversiones sobre 2.940 alcance total</p>
           </article>
 
-          <article class="bg-white rounded-xl border border-stone-200 p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="font-semibold text-stone-900">Reposición Local</h4>
-              <span class="text-sm font-bold text-amber-800">85%</span>
-            </div>
-            <div class="w-full bg-stone-200 rounded-full h-2.5">
-              <div class="bg-amber-700 h-2.5 rounded-full w-5/6"></div>
-            </div>
-            <p class="text-xs text-stone-600">Cobertura en cafeterías aliadas de la ciudad.</p>
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-2 sm:col-span-2 lg:col-span-1">
+            <p class="text-xs font-semibold uppercase text-slate-500">Retorno (ingresos / costes)</p>
+            <p class="text-2xl sm:text-3xl font-bold text-slate-900">4,2x</p>
+            <p class="text-xs text-amber-700 font-medium">Mejor canal: TikTok (5,1x)</p>
           </article>
         </div>
       </section>
 
-      <!-- Bloque 3: Detalles operacionales -->
-      <section id="operaciones" aria-labelledby="ops-title" class="space-y-3">
-        <h3 id="ops-title" class="text-sm font-semibold uppercase tracking-wider text-stone-500">Detalles Operacionales</h3>
-        <div class="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-          <table class="min-w-full divide-y divide-stone-200 text-left text-sm">
-            <thead class="bg-stone-50 text-stone-600 uppercase text-xs">
+      <!-- 2. BLOQUE INTERMEDIO: DRIVERS -->
+      <section id="drivers" aria-labelledby="drivers-title" class="space-y-4">
+        <h3 id="drivers-title" class="text-sm font-bold uppercase tracking-wider text-slate-500">2. Drivers del resultado</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          <!-- Funnel de ventas (barras CSS utility) -->
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+            <h4 class="font-bold text-slate-900">Conversión por etapas (Funnel)</h4>
+            <div class="space-y-3 text-sm">
+              <div>
+                <div class="flex justify-between mb-1"><span>Alcance</span><span class="font-semibold">2.940</span></div>
+                <div class="h-2.5 rounded-full bg-slate-100"><div class="h-2.5 rounded-full bg-slate-900 w-full"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Clics al enlace</span><span class="font-semibold">620</span></div>
+                <div class="h-2.5 rounded-full bg-slate-100"><div class="h-2.5 rounded-full bg-amber-500 w-7/12"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>Ventas cerradas</span><span class="font-semibold">100</span></div>
+                <div class="h-2.5 rounded-full bg-slate-100"><div class="h-2.5 rounded-full bg-emerald-600 w-2/12"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rendimiento por plataforma -->
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+            <h4 class="font-bold text-slate-900">Engagement por plataforma</h4>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span>TikTok</span>
+                <span class="font-semibold text-slate-900">6,8% ER · 510 €</span>
+              </li>
+              <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span>Instagram</span>
+                <span class="font-semibold text-slate-900">4,5% ER · 420 €</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>YouTube</span>
+                <span class="font-semibold text-slate-900">3,1% ER · 240 €</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Rendimiento por producto -->
+          <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 md:col-span-2 lg:col-span-1">
+            <h4 class="font-bold text-slate-900">Comisiones por producto (15%)</h4>
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span>Producto B (120 €)</span>
+                <span class="font-semibold text-slate-900">450,00 € (25 u.)</span>
+              </li>
+              <li class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span>Producto C (80 €)</span>
+                <span class="font-semibold text-slate-900">420,00 € (35 u.)</span>
+              </li>
+              <li class="flex items-center justify-between">
+                <span>Producto A (50 €)</span>
+                <span class="font-semibold text-slate-900">300,00 € (40 u.)</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. BLOQUE INFERIOR: TABLAS, ALERTAS Y FILTROS -->
+      <section id="operaciones" aria-labelledby="op-title" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 id="op-title" class="text-sm font-bold uppercase tracking-wider text-slate-500">3. Detalles operacionales</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-300">Top productos</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-300">Top plataformas</span>
+            <span class="px-2.5 py-1 rounded-md bg-white border border-slate-300">Oportunidades de mejora</span>
+          </div>
+        </div>
+
+        <!-- Alertas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-sm">
+            <p class="font-bold">Pico de conversión detectado</p>
+            <p class="mt-1">Producto B en TikTok subió +32% de clics tras el Reel del martes.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl p-4 text-sm">
+            <p class="font-bold">Alerta de caída en conversión</p>
+            <p class="mt-1">YouTube Shorts bajó -19% en CTR; conviene probar nuevo gancho en los primeros 3 s.</p>
+          </div>
+        </div>
+
+        <!-- Tabla de productos -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-700 uppercase text-xs">
               <tr>
-                <th scope="col" class="px-4 py-3 font-semibold">Origen</th>
-                <th scope="col" class="px-4 py-3 font-semibold">Tostador</th>
-                <th scope="col" class="px-4 py-3 font-semibold">Merma</th>
-                <th scope="col" class="px-4 py-3 font-semibold">Estado</th>
+                <th class="px-4 py-3">Producto</th>
+                <th class="px-4 py-3">Precio</th>
+                <th class="px-4 py-3">Comisión/u (15%)</th>
+                <th class="px-4 py-3">Conversiones</th>
+                <th class="px-4 py-3">Comisiones totales</th>
+                <th class="px-4 py-3">ROI</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-200">
+            <tbody class="divide-y divide-slate-200">
               <tr>
-                <td class="px-4 py-3 font-medium text-stone-900">Huila Lavado</td>
-                <td class="px-4 py-3 text-stone-600">Camila Ruiz</td>
-                <td class="px-4 py-3 text-stone-700">14,2%</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">Listo</span></td>
+                <td class="px-4 py-3 font-medium text-slate-900">Producto A</td>
+                <td class="px-4 py-3">50 €</td>
+                <td class="px-4 py-3">7,50 €</td>
+                <td class="px-4 py-3">40</td>
+                <td class="px-4 py-3 font-semibold">300,00 €</td>
+                <td class="px-4 py-3 text-emerald-700 font-medium">3,6x</td>
               </tr>
               <tr>
-                <td class="px-4 py-3 font-medium text-stone-900">Antigua Honey</td>
-                <td class="px-4 py-3 text-stone-600">Diego Morales</td>
-                <td class="px-4 py-3 text-stone-700">15,0%</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-sky-100 text-sky-800">Enfriando</span></td>
+                <td class="px-4 py-3 font-medium text-slate-900">Producto B</td>
+                <td class="px-4 py-3">120 €</td>
+                <td class="px-4 py-3">18,00 €</td>
+                <td class="px-4 py-3">25</td>
+                <td class="px-4 py-3 font-semibold">450,00 €</td>
+                <td class="px-4 py-3 text-emerald-700 font-medium">5,2x</td>
               </tr>
               <tr>
-                <td class="px-4 py-3 font-medium text-stone-900">Tarrazú Natural</td>
-                <td class="px-4 py-3 text-stone-600">Valeria Soto</td>
-                <td class="px-4 py-3 text-stone-700">16,1%</td>
-                <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">Cata</span></td>
+                <td class="px-4 py-3 font-medium text-slate-900">Producto C</td>
+                <td class="px-4 py-3">80 €</td>
+                <td class="px-4 py-3">12,00 €</td>
+                <td class="px-4 py-3">35</td>
+                <td class="px-4 py-3 font-semibold">420,00 €</td>
+                <td class="px-4 py-3 text-emerald-700 font-medium">4,0x</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tabla de plataformas y campañas -->
+        <div class="bg-white border border-slate-200 rounded-xl shadow-xs overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-700 uppercase text-xs">
+              <tr>
+                <th class="px-4 py-3">Plataforma</th>
+                <th class="px-4 py-3">Campaña</th>
+                <th class="px-4 py-3">Alcance</th>
+                <th class="px-4 py-3">Engagement</th>
+                <th class="px-4 py-3">Conversiones</th>
+                <th class="px-4 py-3">Retorno</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="px-4 py-3 font-medium text-slate-900">TikTok</td>
+                <td class="px-4 py-3">Drop B · 01–15 Dic</td>
+                <td class="px-4 py-3">1.220</td>
+                <td class="px-4 py-3">6,8%</td>
+                <td class="px-4 py-3">42</td>
+                <td class="px-4 py-3 text-emerald-700 font-medium">5,1x</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-medium text-slate-900">Instagram</td>
+                <td class="px-4 py-3">Reels C · 03–18 Dic</td>
+                <td class="px-4 py-3">1.040</td>
+                <td class="px-4 py-3">4,5%</td>
+                <td class="px-4 py-3">36</td>
+                <td class="px-4 py-3 text-emerald-700 font-medium">4,1x</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-medium text-slate-900">YouTube</td>
+                <td class="px-4 py-3">Review A · 05–19 Dic</td>
+                <td class="px-4 py-3">680</td>
+                <td class="px-4 py-3">3,1%</td>
+                <td class="px-4 py-3">22</td>
+                <td class="px-4 py-3 text-amber-700 font-medium">3,2x</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
+
     </main>
   </div>
+
 </body>
 </html>
